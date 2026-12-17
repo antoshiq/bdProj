@@ -55,7 +55,7 @@ CREATE TABLE candidates (
     city VARCHAR(80),
     experience_years SMALLINT NOT NULL DEFAULT 0
         CHECK (experience_years BETWEEN 0 AND 60),
-    expected_salary NUMERIC(10, 2),
+    expected_salary NUMERIC(10, 2) CHECK (expected_salary IS NULL OR expected_salary > 0),
     registered_at DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
